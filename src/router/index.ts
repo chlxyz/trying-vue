@@ -10,6 +10,11 @@ const router = createRouter({
       name: 'driver',
       component: () => import('@/views/DriverView.vue'),
     },
+    {
+      path: '/constructor/:name',
+      name: 'constructor',
+      component: () => import('@/views/ConstructorView.vue'),
+    }
   ],
   scrollBehavior: () => ({ top: 0 }),
 })

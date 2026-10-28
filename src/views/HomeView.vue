@@ -42,6 +42,10 @@ function openDriver(row: Driver) {
   router.push({ name: 'driver', params: { name: row.full_name } })
 }
 
+function openConstructor(row: Constructor) {
+  router.push({ name: 'constructor', params: { name: row.team_name } })
+}
+
 async function load() {
   loading.value = true
   error.value = ''
@@ -187,6 +191,7 @@ onMounted(load)
         title="Constructor Standings"
         position-key="position"
         team-key="team_name"
+        clickable
         :rows="constructors"
         :columns="[
           { key: 'position', label: 'Pos' },
@@ -195,6 +200,7 @@ onMounted(load)
           { key: 'points', label: 'Pts' },
           { key: 'wins', label: 'Wins', class: 'hidden sm:table-cell' },
         ]"
+        @select="openConstructor"
       />
     </div>
   </main>

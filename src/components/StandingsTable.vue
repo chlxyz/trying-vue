@@ -1,29 +1,16 @@
 <script setup lang="ts" generic="T extends Record<string, unknown>">
+import { teamColor } from '@/lib/teamColors'
+
 defineProps<{
   title: string
   columns: { key: keyof T & string; label: string; class?: string }[]
   rows: T[]
   positionKey?: keyof T & string
   teamKey?: keyof T & string
+  clickable?: boolean
 }>()
 
-const TEAM_COLORS: Record<string, string> = {
-  'Mercedes-AMG PETRONAS F1 Team': '#27F4D2',
-  'Scuderia Ferrari': '#E8002D',
-  'Red Bull Racing': '#3671C6',
-  'McLaren Formula 1 Team': '#FF8000',
-  'Visa Cash App Racing Bulls': '#6692FF',
-  'Alpine F1 Team': '#FF87BC',
-  'MoneyGram Haas F1 Team': '#B6BABD',
-  'Audi F1 Team': '#F50537',
-  'Atlassian Williams F1 Team': '#64C4FF',
-  'Aston Martin Aramco F1 Team': '#229971',
-  'Cadillac Formula 1 Team': '#D4AF37',
-}
-
-function teamColor(name: string) {
-  return TEAM_COLORS[name] ?? '#52525b'
-}
+const emit = defineEmits<{ select: [row: T] }>()
 
 function posClass(pos: unknown) {
   const p = Number(pos)
@@ -65,6 +52,8 @@ function posClass(pos: unknown) {
             v-for="(row, i) in rows"
             :key="i"
             class="group border-t border-white/5 transition-colors hover:bg-red-500/5"
+            :class="clickable ? 'cursor-pointer' : ''"
+            @click="clickable && emit('select', row)"
           >
             <td v-for="col in columns" :key="col.key" class="px-3 py-2.5 sm:px-5" :class="col.class">
               <span
